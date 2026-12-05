@@ -15,7 +15,26 @@
 
 int main(void)
 {
-    /* Scrieti solutia aici */
+    void interpret_stare(int status)
+{
+    if (WIFEXITED(status))
+    {
+        printf("Procesul s-a terminat normal cu codul %d\n", WEXITSTATUS(status));
+    }
+    else if (WIFSIGNALED(status))
+    {
+        printf("Procesul a fost oprit de semnalul %d (%s)\n",
+               WTERMSIG(status), strsignal(WTERMSIG(status)));
+    }
+    else if (WIFSTOPPED(status))
+    {
+        printf("Procesul a fost oprit temporar de semnalul %d\n", WSTOPSIG(status));
+    }
+    else
+    {
+        printf("Stare necunoscuta (%d)\n", status);
+    }
+}
 
     return 0;
 }
